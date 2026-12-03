@@ -1,0 +1,6 @@
+{
+  "name": "ePitch 26",
+  "description": "High-performance 60 FPS offline mobile football game inspired by eFootball with 2.5D pitch gameplay, drag-and-drop Game Plan, Clubs & National Teams, Epic 108 OVR Lionel Messi card, live JSON roster sync, and custom kit/logo pack import.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
