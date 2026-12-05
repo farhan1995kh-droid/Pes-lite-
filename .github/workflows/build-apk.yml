@@ -19,13 +19,9 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Write valid google-services.json for com.aistudio.epitch26.kxvrqe
+      - name: Remove conflicting google-services.json if present
         run: |
-          mkdir -p app/src/main app/src/debug
-          JSON_CONTENT='{"project_info":{"project_number":"103953800507","project_id":"pes-lite-offline","storage_bucket":"pes-lite-offline.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:103953800507:android:8923749827349823","android_client_info":{"package_name":"com.aistudio.epitch26.kxvrqe"}},"oauth_client":[],"api_key":[{"current_key":"AIzaSyDummyKeyForOfflineBuildOnly123456"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],"configuration_version":"1"}'
-          printf '%s\n' "$JSON_CONTENT" > app/google-services.json
-          printf '%s\n' "$JSON_CONTENT" > app/src/main/google-services.json
-          printf '%s\n' "$JSON_CONTENT" > app/src/debug/google-services.json
+          rm -f app/google-services.json app/src/main/google-services.json app/src/debug/google-services.json
 
       - name: Generate debug.keystore if missing
         run: |
@@ -46,11 +42,10 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: ./gradlew assembleDebug -x processDebugGoogleServices --no-daemon
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: pes-lite-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
-          
